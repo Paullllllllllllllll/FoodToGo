@@ -1,0 +1,33 @@
+composer.json
+composer.lock
+
+# Vendor and dependencies
+vendor/
+node_modules/
+
+# Uploaded files and pictures
+uploads/
+*/uploads/
+**/uploads/
+PictureProd/
+*/PictureProd/
+Admin/uploads/
+Admin/PictureProd/
+Customer/uploads/
+Customer/PictureProd/
+Rider/proof_of_delivery/
+
+# System files
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment files
+.env
+.env.local

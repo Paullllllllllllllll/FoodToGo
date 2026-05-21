@@ -1,0 +1,48 @@
+@startuml Customer Order Flow
+
+title Customer Order Flow
+
+actor Customer
+participant "Menu" as Menu
+participant "Cart" as Cart
+participant "Checkout" as Checkout
+participant "Payment" as Payment
+participant "Order Success" as Success
+database "Database" as DB
+
+Customer -> Menu: Browse Menu
+Menu -> DB: Get Items
+DB --> Menu: Return Items
+Menu --> Customer: Display Menu
+
+Customer -> Menu: Add to Cart
+Menu -> Menu: Save Cart
+Menu --> Customer: Item Added
+
+Customer -> Cart: View Cart
+Cart -> Cart: Read Cart
+Cart --> Customer: Show Cart
+
+Customer -> Cart: Checkout
+Cart -> Checkout: Redirect
+Checkout --> Customer: Checkout Form
+
+Customer -> Checkout: Submit Order
+Checkout -> DB: Create Order
+Checkout -> DB: Update Stock
+
+alt COD Payment
+    Checkout -> DB: Set Status
+    Checkout -> Success: Redirect
+else PayMongo Payment
+    Checkout -> Payment: Create Session
+    Payment -> Payment: Process Payment
+    Payment -> Success: Redirect
+    Success -> DB: Update Status
+end
+
+Success -> DB: Get Order
+DB --> Success: Order Data
+Success --> Customer: Show Confirmation
+
+@enduml
